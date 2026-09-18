@@ -1,0 +1,38 @@
+[
+  {
+    "order_id": "PRACTICE-1",
+    "items": [
+      {
+        "item_id": "FICTION-ITEM-1",
+        "expected_quantity": 2
+      },
+      {
+        "item_id": "FICTION-ITEM-2",
+        "expected_quantity": 3
+      },
+      {
+        "item_id": "FICTION-ITEM-3",
+        "expected_quantity": 1
+      }
+    ],
+    "carton_id": "DEMO-TOTE-1"
+  },
+  {
+    "order_id": "PRACTICE-2",
+    "items": [
+      {
+        "item_id": "FICTION-ITEM-2",
+        "expected_quantity": 2
+      },
+      {
+        "item_id": "FICTION-ITEM-4",
+        "expected_quantity": 3
+      },
+      {
+        "item_id": "FICTION-ITEM-1",
+        "expected_quantity": 1
+      }
+    ],
+    "carton_id": "DEMO-TOTE-2"
+  }
+]

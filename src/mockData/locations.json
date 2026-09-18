@@ -1,0 +1,26 @@
+[
+  {
+    "location_id": "FICTION-LOCATION-1",
+    "aisle": "Coral",
+    "bin": "1",
+    "item_id": "FICTION-ITEM-1"
+  },
+  {
+    "location_id": "FICTION-LOCATION-2",
+    "aisle": "Teal",
+    "bin": "2",
+    "item_id": "FICTION-ITEM-2"
+  },
+  {
+    "location_id": "FICTION-LOCATION-3",
+    "aisle": "Gold",
+    "bin": "3",
+    "item_id": "FICTION-ITEM-3"
+  },
+  {
+    "location_id": "FICTION-LOCATION-4",
+    "aisle": "Lilac",
+    "bin": "4",
+    "item_id": "FICTION-ITEM-4"
+  }
+]

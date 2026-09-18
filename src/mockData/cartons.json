@@ -1,0 +1,12 @@
+[
+  {
+    "carton_id": "DEMO-TOTE-1",
+    "carton_type": "fictional demo tote",
+    "order_id": "PRACTICE-1"
+  },
+  {
+    "carton_id": "DEMO-TOTE-2",
+    "carton_type": "fictional demo tote",
+    "order_id": "PRACTICE-2"
+  }
+]

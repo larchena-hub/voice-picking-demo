@@ -1,0 +1,50 @@
+[
+  {
+    "task_id": "PRACTICE-1-STEP-1",
+    "order_id": "PRACTICE-1",
+    "item_id": "FICTION-ITEM-1",
+    "location_id": "FICTION-LOCATION-1",
+    "expected_quantity": 2,
+    "status": "pending"
+  },
+  {
+    "task_id": "PRACTICE-1-STEP-2",
+    "order_id": "PRACTICE-1",
+    "item_id": "FICTION-ITEM-2",
+    "location_id": "FICTION-LOCATION-2",
+    "expected_quantity": 3,
+    "status": "pending"
+  },
+  {
+    "task_id": "PRACTICE-1-STEP-3",
+    "order_id": "PRACTICE-1",
+    "item_id": "FICTION-ITEM-3",
+    "location_id": "FICTION-LOCATION-3",
+    "expected_quantity": 1,
+    "status": "pending"
+  },
+  {
+    "task_id": "PRACTICE-2-STEP-1",
+    "order_id": "PRACTICE-2",
+    "item_id": "FICTION-ITEM-2",
+    "location_id": "FICTION-LOCATION-2",
+    "expected_quantity": 2,
+    "status": "pending"
+  },
+  {
+    "task_id": "PRACTICE-2-STEP-2",
+    "order_id": "PRACTICE-2",
+    "item_id": "FICTION-ITEM-4",
+    "location_id": "FICTION-LOCATION-4",
+    "expected_quantity": 3,
+    "status": "pending"
+  },
+  {
+    "task_id": "PRACTICE-2-STEP-3",
+    "order_id": "PRACTICE-2",
+    "item_id": "FICTION-ITEM-1",
+    "location_id": "FICTION-LOCATION-1",
+    "expected_quantity": 1,
+    "status": "pending"
+  }
+]

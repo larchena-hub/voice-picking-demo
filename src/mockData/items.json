@@ -1,0 +1,26 @@
+[
+  {
+    "item_id": "FICTION-ITEM-1",
+    "sku": "DEMO-NOTEBOOK-CORAL",
+    "description": "coral notebook",
+    "category": "Fictional stationery"
+  },
+  {
+    "item_id": "FICTION-ITEM-2",
+    "sku": "DEMO-PENCIL-TEAL",
+    "description": "teal pencil",
+    "category": "Fictional stationery"
+  },
+  {
+    "item_id": "FICTION-ITEM-3",
+    "sku": "DEMO-FOLDER-GOLD",
+    "description": "gold folder",
+    "category": "Fictional stationery"
+  },
+  {
+    "item_id": "FICTION-ITEM-4",
+    "sku": "DEMO-ERASER-LILAC",
+    "description": "lilac eraser",
+    "category": "Fictional stationery"
+  }
+]
