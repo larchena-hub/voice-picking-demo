@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react'
-import { cancelSpeaking, getVoiceProvider, speak } from '../voiceService'
+import { BROWSER_VOICE, cancelSpeaking, getVoiceProvider, speak, type VoiceChoice } from '../voiceService'
 
 interface UseSpeakPromptOptions {
   prompt: string
   speakKey: string
   enabled?: boolean
+  voice?: VoiceChoice
 }
 
-export function useSpeakPrompt({ prompt, speakKey, enabled = true }: UseSpeakPromptOptions) {
+export function useSpeakPrompt({ prompt, speakKey, enabled = true, voice = BROWSER_VOICE }: UseSpeakPromptOptions) {
   const [isSpeaking, setIsSpeaking] = useState(false)
   const [lastError, setLastError] = useState<string | null>(null)
 
@@ -20,7 +21,7 @@ export function useSpeakPrompt({ prompt, speakKey, enabled = true }: UseSpeakPro
     setIsSpeaking(true)
     setLastError(null)
 
-    void speak(prompt)
+    void speak(prompt, voice)
       .catch((error: unknown) => {
         if (cancelled) return
         const message =
@@ -39,7 +40,7 @@ export function useSpeakPrompt({ prompt, speakKey, enabled = true }: UseSpeakPro
       cancelSpeaking()
       setIsSpeaking(false)
     }
-  }, [speakKey, prompt, enabled])
+  }, [speakKey, prompt, enabled, voice])
 
   useEffect(() => {
     if (!enabled) {
@@ -51,6 +52,6 @@ export function useSpeakPrompt({ prompt, speakKey, enabled = true }: UseSpeakPro
   return {
     isSpeaking,
     lastError,
-    voiceProvider: getVoiceProvider(),
+    voiceProvider: getVoiceProvider(voice),
   }
 }

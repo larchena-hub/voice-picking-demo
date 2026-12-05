@@ -1,15 +1,22 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { getAllOrders, getTasksForOrder, enrichTask, formatLocationLabel } from './mockData'
 import { useStateMachine, matchIntent, describeUnmatched } from './stateMachine'
 import { useSpeakPrompt } from './hooks/useSpeakPrompt'
 import { useVoiceInput } from './hooks/useVoiceInput'
-import { cancelListening, cancelSpeaking } from './voiceService'
+import { BROWSER_VOICE, cancelListening, cancelSpeaking, loadRecordedVoices, type RecordedVoice } from './voiceService'
 
 function App() {
   const orders = getAllOrders()
   const machine = useStateMachine(orders[0].order_id)
   const [voiceOutput, setVoiceOutput] = useState(false)
   const [voiceInput, setVoiceInput] = useState(false)
+  const [voices, setVoices] = useState<RecordedVoice[]>([])
+  const [voice, setVoice] = useState(BROWSER_VOICE)
+  useEffect(() => {
+    void loadRecordedVoices().then(m => {
+      if (m?.voices.length) { setVoices(m.voices); setVoice(m.voices[0].slug) }
+    })
+  }, [])
   const [command, setCommand] = useState('')
   const [quantity, setQuantity] = useState('')
   const [feedback, setFeedback] = useState('')
@@ -18,7 +25,7 @@ function App() {
   const done = tasks.filter(t => machine.taskStatuses[t.task_id] === 'complete').length
   const skipped = tasks.filter(t => machine.taskStatuses[t.task_id] === 'exception').length
   const key = `${machine.orderId}:${machine.state}:${task?.task_id}:${machine.prompt}`
-  const speech = useSpeakPrompt({ prompt: machine.prompt, speakKey: key, enabled: voiceOutput })
+  const speech = useSpeakPrompt({ prompt: machine.prompt, speakKey: key, enabled: voiceOutput, voice })
   const recognition = useVoiceInput({
     enabled: voiceInput, isSpeaking: speech.isSpeaking, listenKey: key,
     state: machine.state, dispatch: machine.dispatch,
@@ -63,8 +70,16 @@ function App() {
           <div className="voice-settings">
             <p className="eyebrow">VOICE CONTROLS</p>
             <label><input type="checkbox" checked={voiceOutput} onChange={e => setVoiceOutput(e.target.checked)} /> Read prompts aloud</label>
+            {voices.length > 0 && (
+              <label className="voice-select">Voice{' '}
+                <select value={voice} onChange={e => setVoice(e.target.value)}>
+                  {voices.map(v => <option key={v.slug} value={v.slug}>{v.label}</option>)}
+                  <option value={BROWSER_VOICE}>Browser voice</option>
+                </select>
+              </label>
+            )}
             <label><input type="checkbox" checked={voiceInput} onChange={e => setVoiceInput(e.target.checked)} /> Listen for commands</label>
-            <p className="note">Voice is optional. Your browser may send audio to its speech provider; use only the fictional demo. Buttons and typed commands work without a microphone.</p>
+            <p className="note">Voice is optional. Studio voices are clips recorded ahead of time with ElevenLabs, so no speech API is called while you use the demo. Voice commands use your browser, which may send audio to its speech provider. Buttons and typed commands work without a microphone.</p>
             <p className="voice-status" role="status">{speech.isSpeaking ? '● Speaking…' : recognition.isListening ? '● Listening…' : voiceInput ? 'Voice input enabled' : 'Microphone off'}</p>
             {speech.lastError && <p className="error" role="alert">{speech.lastError}</p>}
             {recognition.listenHint && <p className="note" role="status">{recognition.listenHint}</p>}
