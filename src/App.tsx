@@ -93,6 +93,7 @@ function App() {
             {recognition.listenHint && <p className="note" role="status">{recognition.listenHint}</p>}
             {voiceInput && recognition.lastTranscript && <p className="note">Heard: “{recognition.lastTranscript}”</p>}
             {voiceInput && engineStatus && <p className="note" role="status">{engineStatus}</p>}
+            {voiceInput && <p className="note">Voice input is experimental and may not always pick up what you say, depending on your browser and microphone. If nothing happens, check microphone access, say the single command word clearly, or use the buttons.</p>}
             {voiceInput && <p className="note">Recognition: {getRecognitionEngine() === 'on-device' ? 'on-device (audio stays in your browser)' : 'your browser’s speech service'}</p>}
           </div>
           <p className="note">Orders run in memory. Selecting an order or reloading starts fresh. No account, API key, or server is required.</p>
