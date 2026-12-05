@@ -18,7 +18,7 @@ function isPermissionError(message: string): boolean {
 function formatListenError(message: string): string {
   switch (message) {
     case 'network':
-      return 'Speech recognition is unavailable or offline. Use the manual controls.'
+      return 'Speech recognition is not available here. Some browsers (Opera, Brave, Firefox, Safari) do not provide it, or you may be offline. Try Chrome or Edge, or use the buttons.'
     case 'no-speech':
       return 'No speech detected. Retrying…'
     case 'audio-capture':

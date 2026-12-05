@@ -2,9 +2,29 @@ import type { PickAction, PickState } from './types'
 
 const NUMBERS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve']
 
+// Speech recognition often hears a lone number word as a homophone; only used while asking for a quantity.
+const SOUNDS_LIKE_NUMBER: Record<string, string> = { to: 'two', too: 'two', for: 'four', won: 'one', ate: 'eight' }
+// Common ways speech recognition renders the expected command word.
+const COMMAND_ALIASES: Record<string, string> = {
+  confirm: 'confirmed', arrive: 'arrived', 'i have arrived': 'arrived', "i've arrived": 'arrived', "i'm here": 'here',
+  'i am here': 'here', pick: 'picked', 'not here': 'not found', 'next task': 'next', 'try again': 'retry',
+}
+
+/** Lower-cases, drops punctuation and polite filler ("okay", "please") so "Okay, arrived." matches "arrived". */
+function normalize(transcript: string): string {
+  const text = transcript
+    .toLowerCase()
+    .replace(/[.,!?]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/^(?:ok|okay|um|uh)\s+/, '')
+    .replace(/\s+please$/, '')
+  return COMMAND_ALIASES[text] ?? text
+}
+
 /** Deliberately small vocabulary: an uncertain transcript never advances a task. */
 export function matchIntent(state: PickState, transcript: string): PickAction | null {
-  const text = transcript.toLowerCase().trim().replace(/[.!?]+$/, '').replace(/\s+/g, ' ')
+  const text = normalize(transcript)
   const commands: Partial<Record<PickState, Record<string, PickAction>>> = {
     READY: { begin: { type: 'START_PICK' }, start: { type: 'START_PICK' } },
     GO_TO_LOCATION: { arrived: { type: 'ARRIVED_AT_LOCATION' }, here: { type: 'ARRIVED_AT_LOCATION' } },
@@ -15,7 +35,8 @@ export function matchIntent(state: PickState, transcript: string): PickAction | 
     ALL_TASKS_COMPLETE: { reset: { type: 'RESET_ORDER' } },
   }
   if (state === 'CONFIRM_QUANTITY') {
-    const value = text.replace(/^(?:picked|quantity) /, '')
+    const raw = text.replace(/^(?:picked|quantity) /, '')
+    const value = SOUNDS_LIKE_NUMBER[raw] ?? raw
     const quantity = /^\d+$/.test(value) ? Number(value) : NUMBERS.indexOf(value)
     return Number.isSafeInteger(quantity) && quantity >= 0 ? { type: 'CONFIRM_QUANTITY', quantity } : null
   }
