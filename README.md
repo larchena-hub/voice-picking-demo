@@ -30,9 +30,19 @@ npm run preview   # serve the built demo locally
 4. Click **Retry this task**, correct the quantity, and continue.
 5. Try **Item not found**, then retry or skip. Skipped tasks remain visibly unresolved.
 6. Repeat with typed commands such as `begin`, `arrived`, `confirmed`, `picked`, `two`, and `next`.
-7. Optionally enable **Read prompts aloud** and **Listen for commands** in a browser supporting Web Speech, such as Chrome or Edge. Allow microphone access if you choose to use speech input.
+7. Optionally enable **Read prompts aloud** and pick a voice: two studio voices pre-recorded with ElevenLabs, or the browser voice. **Listen for commands** needs a browser supporting Web Speech, such as Chrome or Edge. Allow microphone access if you choose to use speech input.
 
 Browser support varies. Speech recognition may require internet access and may send audio to the browser's speech provider. Use fictional demonstration content only. The application itself has no server, analytics, transcript storage, remote images, or cloud API configuration. The button/typed-command path works without speech services.
+
+### Pre-recorded voices
+
+Every prompt the demo can speak (65 lines, including each wrong-quantity and missing-item message) was recorded once with ElevenLabs in two voices and ships as static MP3s in `public/voice/`. The running demo never calls ElevenLabs. `src/voiceService/promptCatalog.ts` walks the state machine to list the prompts; to re-record after changing a prompt:
+
+```sh
+ELEVENLABS_API_KEY=... npx tsx scripts/record-voices.ts
+```
+
+Only new or changed prompts are recorded. A prompt without a recording (for example a typed quantity above twelve) falls back to browser speech.
 
 ## Engineering demonstrated
 
