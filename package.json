@@ -11,11 +11,13 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview --host 127.0.0.1",
     "lint": "oxlint",
-    "test": "tsx --test tests/*.test.ts"
+    "test": "tsx --test tests/*.test.ts",
+    "fetch-model": "mkdir -p public/vosk && curl -fL -o public/vosk/vosk-model-small-en-us-0.15.tar.gz https://ccoreilly.github.io/vosk-browser/models/vosk-model-small-en-us-0.15.tar.gz"
   },
   "dependencies": {
     "react": "19.2.7",
-    "react-dom": "19.2.7"
+    "react-dom": "19.2.7",
+    "vosk-browser": "0.0.8"
   },
   "devDependencies": {
     "@types/node": "24.13.2",

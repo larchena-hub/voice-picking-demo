@@ -3,7 +3,7 @@ import { getAllOrders, getTasksForOrder, enrichTask, formatLocationLabel } from 
 import { useStateMachine, matchIntent, describeUnmatched } from './stateMachine'
 import { useSpeakPrompt } from './hooks/useSpeakPrompt'
 import { useVoiceInput } from './hooks/useVoiceInput'
-import { BROWSER_VOICE, cancelListening, cancelSpeaking, loadRecordedVoices, type RecordedVoice } from './voiceService'
+import { BROWSER_VOICE, cancelListening, cancelSpeaking, getRecognitionEngine, loadRecordedVoices, setLocalListenStatusListener, stopLocalEngine, type RecordedVoice } from './voiceService'
 
 function App() {
   const orders = getAllOrders()
@@ -12,6 +12,14 @@ function App() {
   const [voiceInput, setVoiceInput] = useState(false)
   const [voices, setVoices] = useState<RecordedVoice[]>([])
   const [voice, setVoice] = useState(BROWSER_VOICE)
+  const [engineStatus, setEngineStatus] = useState<string | null>(null)
+  useEffect(() => {
+    setLocalListenStatusListener(setEngineStatus)
+    return () => setLocalListenStatusListener(null)
+  }, [])
+  useEffect(() => {
+    if (!voiceInput) stopLocalEngine()
+  }, [voiceInput])
   useEffect(() => {
     void loadRecordedVoices().then(m => {
       if (m?.voices.length) { setVoices(m.voices); setVoice(m.voices[0].slug) }
@@ -79,11 +87,13 @@ function App() {
               </label>
             )}
             <label><input type="checkbox" checked={voiceInput} onChange={e => setVoiceInput(e.target.checked)} /> Listen for commands</label>
-            <p className="note">Voice is optional. Studio voices are clips recorded ahead of time with ElevenLabs, so no speech API is called while you use the demo. Voice commands use your browser, which may send audio to its speech provider. Buttons and typed commands work without a microphone.</p>
+            <p className="note">Voice is optional. Studio voices are clips recorded ahead of time with ElevenLabs, so no speech API is called while you use the demo. Voice commands use your browser’s speech service in Chrome, Edge and Safari (which may send audio to its provider), and an on-device model everywhere else. Buttons and typed commands work without a microphone.</p>
             <p className="voice-status" role="status">{speech.isSpeaking ? '● Speaking…' : recognition.isListening ? '● Listening…' : voiceInput ? 'Voice input enabled' : 'Microphone off'}</p>
             {speech.lastError && <p className="error" role="alert">{speech.lastError}</p>}
             {recognition.listenHint && <p className="note" role="status">{recognition.listenHint}</p>}
             {voiceInput && recognition.lastTranscript && <p className="note">Heard: “{recognition.lastTranscript}”</p>}
+            {voiceInput && engineStatus && <p className="note" role="status">{engineStatus}</p>}
+            {voiceInput && <p className="note">Recognition: {getRecognitionEngine() === 'on-device' ? 'on-device (audio stays in your browser)' : 'your browser’s speech service'}</p>}
           </div>
           <p className="note">Orders run in memory. Selecting an order or reloading starts fresh. No account, API key, or server is required.</p>
         </aside>

@@ -30,9 +30,13 @@ npm run preview   # serve the built demo locally
 4. Click **Retry this task**, correct the quantity, and continue.
 5. Try **Item not found**, then retry or skip. Skipped tasks remain visibly unresolved.
 6. Repeat with typed commands such as `begin`, `arrived`, `confirmed`, `picked`, `two`, and `next`.
-7. Optionally enable **Read prompts aloud** and pick a voice: two studio voices pre-recorded with ElevenLabs, or the browser voice. **Listen for commands** needs a browser supporting Web Speech, such as Chrome or Edge. Allow microphone access if you choose to use speech input.
+7. Optionally enable **Read prompts aloud** and pick a voice: two studio voices pre-recorded with ElevenLabs, or the browser voice. **Listen for commands** uses the browser's speech service in Chrome, Edge and Safari, and an on-device recognizer (Vosk, WebAssembly) in Firefox, Opera, Brave and others, where audio never leaves the browser. Allow microphone access if you choose to use speech input.
 
 Browser support varies. Speech recognition may require internet access and may send audio to the browser's speech provider. Use fictional demonstration content only. The application itself has no server, analytics, transcript storage, remote images, or cloud API configuration. The button/typed-command path works without speech services.
+
+### On-device speech recognition
+
+Browsers without a working Web Speech service use [vosk-browser](https://github.com/ccoreilly/vosk-browser) with the small English model, restricted to the demo's command words. The 40 MB model is not committed; run `npm run fetch-model` once to download it into `public/vosk/`. It is only fetched by the page the first time someone turns on voice commands in one of those browsers.
 
 ### Pre-recorded voices
 
